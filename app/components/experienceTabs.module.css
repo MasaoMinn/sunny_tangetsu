@@ -1,0 +1,251 @@
+.pageWrap {
+  min-height: calc(100vh - 64px);
+  padding: 2.25rem 1rem 3rem;
+  background:
+    radial-gradient(
+      80% 60% at 18% 2%,
+      color-mix(in oklab, var(--accent) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 55% at 88% 10%,
+      color-mix(in oklab, var(--accent) 12%, transparent),
+      transparent 68%
+    ),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border-color) 40%, transparent) 0px,
+      color-mix(in oklab, var(--border-color) 40%, transparent) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-elevated) 65%, var(--background)) 0%,
+      var(--background) 42%
+    );
+}
+
+.panel {
+  margin: 0 auto;
+  max-width: 1120px;
+  border: 1px solid color-mix(in oklab, var(--border-color) 92%, transparent);
+  border-radius: 1.75rem;
+  padding: 1.2rem;
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  box-shadow:
+    0 26px 52px -38px color-mix(in oklab, var(--accent) 38%, transparent),
+    0 10px 24px -16px color-mix(in oklab, black 28%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.heroHeader {
+  text-align: center;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3.15rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.pageDescription {
+  margin: 0.85rem auto 0;
+  max-width: 56rem;
+  font-size: clamp(0.92rem, 1.5vw, 1.08rem);
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.totalItems {
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tabList {
+  margin: 1.35rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--border-color) 88%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--surface-elevated) 72%, var(--surface));
+}
+
+.tabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  padding: 0.58rem 0.88rem;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tabButton:hover {
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  transform: translateY(-1px);
+}
+
+.tabButtonActive {
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--accent) 86%, white 14%),
+    var(--accent)
+  );
+  color: var(--accent-contrast);
+  border-color: color-mix(in oklab, var(--accent) 58%, var(--border-color));
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px -14px color-mix(in oklab, var(--accent) 62%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--accent-contrast) 34%, transparent);
+}
+
+.tabButtonActive::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.42rem;
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--surface) 92%, transparent);
+}
+
+.tabCount {
+  display: inline-flex;
+  min-width: 1.5rem;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  background: color-mix(in oklab, var(--surface-elevated) 88%, var(--surface));
+}
+
+.tabButtonActive .tabCount {
+  background: color-mix(in oklab, var(--accent-contrast) 28%, transparent);
+  color: var(--accent-contrast);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.panelBody {
+  margin-top: 1.3rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.65rem);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.timelineList {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid color-mix(in oklab, var(--border-color) 88%, transparent);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: flex-start;
+  gap: 0.62rem;
+  padding: 0.76rem 0.82rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--border-color) 84%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+.timelineItem:last-child {
+  border-bottom: none;
+}
+
+.timelineItem:hover {
+  background: color-mix(in oklab, var(--surface-elevated) 72%, var(--surface));
+}
+
+.itemIndex {
+  margin-top: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.48rem;
+  height: 1.48rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.itemText {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .pageWrap {
+    padding: 2.7rem 1.5rem 3.8rem;
+  }
+
+  .panel {
+    padding: 1.9rem;
+  }
+
+  .timelineItem {
+    gap: 0.75rem;
+    padding: 0.84rem 1.05rem;
+  }
+
+  .itemText {
+    font-size: 0.98rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    padding: 2.25rem;
+  }
+
+  .timelineItem {
+    padding: 0.9rem 1.2rem;
+  }
+}
